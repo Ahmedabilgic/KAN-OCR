@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1b2a">
+  <title>Kan Ürünü OCR | Transfüzyon Merkezi</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+  <script defer src="./parser.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">K</div>
+    <div>
+      <div class="brand-title">Kan Ürünü OCR</div>
+      <div class="brand-subtitle">Transfüzyon Merkezi · Belge okuma ve Excel aktarımı</div>
+    </div>
+    <div class="topbar-spacer"></div>
+    <span class="browser-pill">Brave / Chrome</span>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div class="eyebrow">BELGE İŞLEME</div>
+      <h1>Kan ürünlerini tara, kontrol et, Excel'e aktar.</h1>
+      <p>Fotoğraf veya PDF belgelerini ekleyin. OCR alanları ön doldurur; Excel'e aktarılmadan önce her kayıt belgeyle karşılaştırılarak onaylanır.</p>
+    </section>
+
+    <section class="privacy-strip">
+      <span class="privacy-icon">●</span>
+      <div><strong>Yerel tarayıcı işleme</strong><span>Belge görselleri uygulama sunucusuna gönderilmez. OCR işlemi bu tarayıcıda yapılır. OCR motoru ve dil dosyaları ilk kullanımda internetten yüklenir.</span></div>
+    </section>
+
+    <section class="panel upload-panel">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">1. ADIM</div>
+          <h2>Belgeleri ekle</h2>
+        </div>
+        <span class="muted">JPG · PNG · WEBP · PDF</span>
+      </div>
+      <label class="dropzone" id="dropzone" for="fileInput">
+        <span class="upload-symbol">↑</span>
+        <strong>Dosyaları buraya sürükleyin</strong>
+        <span>veya <u>bilgisayardan seçin</u></span>
+        <small>Birden fazla dosya seçebilirsiniz. PDF dosyalarının tüm sayfaları işlenir.</small>
+      </label>
+      <input id="fileInput" type="file" accept="image/*,.pdf,application/pdf" multiple hidden>
+      <div class="queue-row">
+        <div id="fileQueue" class="file-queue">Henüz dosya seçilmedi.</div>
+        <button id="runOcrBtn" class="button primary" disabled>OCR'yi başlat</button>
+      </div>
+      <div id="progressWrap" class="progress-wrap" hidden>
+        <div class="progress-label"><span id="progressText">Hazırlanıyor…</span><span id="progressPercent">0%</span></div>
+        <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+      </div>
+      <div id="systemMessage" class="system-message" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">2. ADIM</div>
+          <h2>OCR kayıtlarını kontrol et</h2>
+          <p class="section-note">Üstteki hastane 1. hastane, alttaki hastane 2. hastane olarak etiketlenir.</p>
+        </div>
+        <div class="summary" aria-live="polite">
+          <div><strong id="totalCount">0</strong><span>Kayıt</span></div>
+          <div><strong id="validCount">0</strong><span>Kontrolü tamam</span></div>
+          <div><strong id="pendingCount">0</strong><span>Eksik / bekliyor</span></div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button id="addRowBtn" class="button secondary">+ Manuel satır ekle</button>
+        <button id="clearBtn" class="button quiet" disabled>Temizle</button>
+      </div>
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">▤</div>
+        <strong>Henüz kayıt yok</strong>
+        <span>Belge ekleyip OCR'yi başlattığınızda kayıtlar burada görünecek.</span>
+      </div>
+      <div id="recordList" class="record-list"></div>
+    </section>
+
+    <section class="panel export-panel">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">3. ADIM</div>
+          <h2>Excel çıktısı</h2>
+          <p class="section-note">Örnek dosyanızdaki iki bölümlü tablo düzeni korunur.</p>
+        </div>
+      </div>
+      <div class="export-controls">
+        <label class="month-field"><span>Rapor ayı</span><input id="reportMonth" type="month"></label>
+        <div class="export-actions">
+          <button id="templateBtn" class="button secondary">Boş Excel şablonunu indir</button>
+          <button id="exportBtn" class="button primary" disabled>Doğrulanmış Excel'i indir</button>
+        </div>
+      </div>
+      <div id="exportHint" class="export-hint">Excel aktarımı için tüm kayıtların alanları geçerli olmalı ve “Belgeyle karşılaştırdım” onayı verilmelidir.</div>
+    </section>
+
+    <footer class="footer">
+      <span>Kan Ürünü OCR · Tarayıcı tabanlı araç</span>
+      <span>OCR sonucu tek başına doğrulama değildir. Her alanı kaynak belgeyle karşılaştırın.</span>
+    </footer>
+  </main>
+</body>
+</html>
